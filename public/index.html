@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111416">
+  <title>Winter of Code — IIIT Vadodara Coding Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="club-mark" href="#" aria-label="IIIT Vadodara Coding Club home">
+        <img src="logo.webp" alt="IIIT Vadodara Coding Club logo">
+        <span><b>CODING CLUB</b><small>IIIT VADODARA</small></span>
+      </a>
+      <div class="top-right">
+        <span class="intake-tag">DSA INTAKE</span>
+        <button class="edit-button" id="editButton"><span class="edit-dot"></span><span id="editButtonText">MEMBER LOGIN</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-kicker"><span>01 / 04</span><span>THE WINTER EDITION · 2026—27</span></div>
+        <h1><span>WINTER</span><span class="title-line"><i>OF</i> CODE<span class="exclaim">!</span></span></h1>
+        <p class="code-line"><span>while</span> (winter) &#123; <b>solve();</b> <b>learn();</b> &#125;</p>
+        <div class="hero-bottom">
+          <p>FOUR WEEKS. FOUR CONTESTS.<br><strong>ONE LEVEL UP.</strong></p>
+          <div class="start-stamp"><small>STARTS</small><b>14 DEC</b><small>4 WEEKS</small></div>
+        </div>
+      </section>
+
+      <section class="timeline-section" aria-label="Four week timeline">
+        <div class="section-heading">
+          <div><span class="eyebrow">// THE ROADMAP</span><h2>THE <em>WEEKS</em></h2></div>
+          <span class="muted tiny">14 DEC — 10 JAN</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+        <div class="timeline-caption"><span class="legend-dot done"></span> COMPLETED <span class="legend-dot active"></span> CURRENT / NEXT <span class="legend-dot upcoming"></span> UPCOMING</div>
+      </section>
+
+      <section class="week-section" id="weekSection">
+        <div class="week-heading">
+          <div><span class="eyebrow" id="weekEyebrow">// WEEK 01 · 14—20 DEC</span><h2 id="weekTitle">WEEK <em>01</em></h2></div>
+          <div class="week-nav"><button id="prevWeek" aria-label="Previous week">←</button><span id="weekCounter">01 / 04</span><button id="nextWeek" aria-label="Next week">→</button></div>
+        </div>
+        <div class="week-meta"><span class="status-pill" id="weekStatus">UP NEXT</span><span id="weekDates">14 DEC — 20 DEC 2026</span></div>
+
+        <div class="content-grid">
+          <article class="resource-panel topics-panel">
+            <div class="panel-top"><span class="panel-index">01</span><h3>TOPICS TO <em>LEARN</em></h3><span class="panel-icon">⌘</span></div>
+            <p class="panel-hint">The concepts on this week's radar.</p>
+            <ul class="item-list" id="topicsList"></ul>
+            <form class="add-form editor-only" id="topicForm"><input id="topicInput" maxlength="100" placeholder="Add a topic..." required><button aria-label="Add topic">+</button></form>
+            <div class="empty-state" id="topicsEmpty">No topics added yet.</div>
+          </article>
+
+          <article class="resource-panel problems-panel">
+            <div class="panel-top"><span class="panel-index">02</span><h3>PROBLEM <em>SET</em></h3><span class="panel-icon">↗</span></div>
+            <p class="panel-hint">Practice links for the weekly grind.</p>
+            <div class="table-head"><span>PROBLEM TITLE</span><span>LINK</span></div>
+            <div id="problemsList" class="link-list"></div>
+            <form class="stack-form editor-only" id="problemForm">
+              <input id="problemTitle" maxlength="120" placeholder="Problem title" required>
+              <input id="problemUrl" type="url" placeholder="https://..." required>
+              <button type="submit">ADD PROBLEM <b>+</b></button>
+            </form>
+            <div class="empty-state" id="problemsEmpty">No problems added yet.</div>
+          </article>
+
+          <article class="resource-panel resources-panel">
+            <div class="panel-top"><span class="panel-index">03</span><h3>EXTRA <em>RESOURCES</em></h3><span class="panel-icon">⌁</span></div>
+            <p class="panel-hint">Notes, playlists, articles, and useful references.</p>
+            <div id="resourcesList" class="resource-links"></div>
+            <form class="stack-form editor-only" id="resourceForm">
+              <input id="resourceTitle" maxlength="120" placeholder="Resource heading" required>
+              <input id="resourceUrl" type="url" placeholder="https://..." required>
+              <button type="submit">ADD RESOURCE <b>+</b></button>
+            </form>
+            <div class="empty-state" id="resourcesEmpty">No extra resources added yet.</div>
+          </article>
+        </div>
+        <div class="edit-note" id="editNote"><span>✳</span> MEMBER EDIT MODE — changes go live for everyone.</div>
+      </section>
+    </main>
+
+    <footer><span>IIIT VADODARA · CODING CLUB</span><span>NEW DSA TOPICS EVERY WEEK <b>✳</b></span><span>WINTER OF CODE / 2026</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="eyebrow">// MEMBER ACCESS</span>
+      <h2 id="loginTitle">LOG IN TO <em>EDIT</em></h2>
+      <p>Only Coding Club members can update the weekly resources.</p>
+      <form id="loginForm">
+        <label>USERNAME<input id="username" autocomplete="username" required></label>
+        <label>PASSWORD<input id="password" type="password" autocomplete="current-password" required></label>
+        <p class="login-error" id="loginError" aria-live="polite"></p>
+        <button class="login-submit" type="submit">UNLOCK EDITING <span>→</span></button>
+      </form>
+      <small class="modal-foot">IIIT VADODARA · CODING CLUB</small>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
